@@ -587,6 +587,75 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .tourBody h2{font-size:24px;font-weight:900;color:#222}
 .tourBody p{font-size:15px;line-height:1.55;color:#555;font-weight:600}
 .tourDots{display:flex;gap:6px}.tourDots i{width:8px;height:8px;border-radius:99px;background:#ddd}.tourDots i.on{width:24px;background:#46178f}
+/* ===== arcade modes ===== */
+.mode .art{position:relative}
+.newTag{position:absolute;top:8px;right:8px;background:#fff;color:#e21b3c;font-size:11px;font-weight:900;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+.arcMode{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:900;border-radius:6px;padding:8px 14px;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.arcClock{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#333;border-radius:99px;padding:6px 18px;font-size:26px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.arcClock.low{background:#e21b3c;color:#fff;animation:pulse 1s infinite}
+.arcStage{flex:1;display:grid;grid-template-columns:1fr 300px;gap:18px;padding:8px 24px 24px;min-height:0;position:relative;z-index:1}
+.arcMain{min-height:0;display:flex;flex-direction:column}
+.arcSide{display:flex;flex-direction:column;gap:12px;min-height:0}
+.goldBoard{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;align-content:start}
+.goldRow{display:flex;align-items:center;gap:10px;background:#fff;color:#222;border-radius:10px;padding:6px 14px 6px 8px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.22);animation:popIn .4s both;animation-delay:calc(var(--i)*.03s)}
+.goldRow.lead{background:linear-gradient(90deg,#fff6cf,#fff);outline:4px solid #ffc21a}
+.goldRow .rk{width:30px;height:30px;border-radius:50%;background:#46178f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.goldRow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px}
+.goldRow .gv,.pickRow .gv{display:inline-flex;align-items:center;gap:6px;font-size:22px;font-weight:900;color:#8a5a00}
+.potBox{display:flex;align-items:center;gap:12px;background:#fff;color:#222;border-radius:12px;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.potBox small{display:block;font-weight:800;color:#777;font-size:14px}.potBox b{display:inline-flex;align-items:center;gap:6px;font-size:28px;font-weight:900}
+.potBox.race{color:#26890c}
+.arcFeed{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.feedItem{display:flex;align-items:center;gap:10px;background:#fff;color:#222;border-left:8px solid var(--c);border-radius:8px;padding:10px 12px;font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:slideIn .35s}
+.feedItem svg{color:var(--c);flex:none}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.track{position:relative;flex:1;display:flex;flex-direction:column;gap:4px;background:#2a1260;box-shadow:inset 0 0 0 4px rgba(255,255,255,.15);border-radius:12px;padding:10px 10px 10px 10px;overflow:hidden}
+.finish{position:absolute;top:0;bottom:0;right:4%;width:22px;background:repeating-conic-gradient(#fff 0 25%,#222 0 50%) 0 0/22px 22px;opacity:.9}
+.lane{position:relative;flex:1;min-height:44px;max-height:80px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#2a1260),color-mix(in srgb,var(--c) 25%,#2a1260));border-radius:8px;border-bottom:3px dashed rgba(255,255,255,.35)}
+.runner{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;transition:left .8s cubic-bezier(.3,1.3,.5,1);white-space:nowrap}
+.runner .tag{background:#fff;color:#222;font-weight:900;font-size:14px;border-radius:99px;padding:3px 10px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.runner.frozen svg{filter:hue-rotate(180deg) brightness(1.3) drop-shadow(0 0 8px #9fe0ff)}
+.arcStat{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:18px}
+.arcStat .sauce{display:inline-flex;align-items:center;gap:2px;background:#e21b3c;color:#fff;border-radius:99px;padding:1px 7px;font-size:13px}
+.arcCorrect{display:inline-flex;align-items:center;gap:6px;background:#26890c;color:#fff;font-weight:900;border-radius:99px;padding:6px 16px;font-size:18px;animation:popIn .4s}
+.chests{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.chestBtn{background:rgba(255,255,255,.12);border-radius:16px;padding:10px;animation:chestIn .5s both;animation-delay:var(--d);transition:transform .15s}
+.chestBtn:hover{transform:translateY(-6px) rotate(-3deg)}
+.chests.done .chestBtn:not(.picked){opacity:.35;transform:scale(.9)}
+.chestBtn.picked{animation:chestShake .5s infinite;background:rgba(255,255,255,.3)}
+@keyframes chestIn{from{transform:translateY(40px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes chestShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.openChest{animation:popIn .5s cubic-bezier(.3,1.6,.5,1)}
+.outcome{display:flex;align-items:center;gap:12px;background:#fff;color:#222;border-radius:14px;padding:10px 18px 10px 10px;border-bottom:6px solid var(--c);text-align:left;animation:popIn .45s cubic-bezier(.3,1.6,.5,1);max-width:94vw}
+.outcome b{display:block;font-size:24px;font-weight:900;color:var(--c)}.outcome small{display:block;font-size:14px;color:#666;font-weight:700}
+.outcome.big b{font-size:28px}
+.ptsBox.neg{background:#e21b3c;color:#fff}
+.pickList{display:flex;flex-direction:column;gap:8px;width:min(420px,94vw);max-height:52vh;overflow:auto;margin-top:12px}
+.pickList.done{pointer-events:none;opacity:.6}
+.pickRow{display:flex;align-items:center;gap:10px;background:#fff;color:#222;border-radius:10px;padding:6px 14px 6px 8px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.25);text-align:left}
+.pickRow .nm{flex:1;font-size:17px}.pickRow .gv{font-size:18px}
+.raceBar{width:min(420px,88vw);height:56px;background:rgba(0,0,0,.25);border-radius:99px;position:relative;overflow:visible}
+.raceBar>div{height:100%;background:#fff3;border-radius:99px;position:relative;min-width:56px;transition:width .6s}
+.raceBar svg{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.powerCard{display:flex;align-items:center;gap:12px;background:#fff;color:#222;border-radius:14px;padding:10px 18px 10px 10px;text-align:left;border-bottom:6px solid var(--c);animation:popIn .5s .3s both cubic-bezier(.3,1.6,.5,1)}
+.powerCard .pi{width:58px;height:58px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
+.powerCard b{display:block;font-size:20px;font-weight:900}.powerCard small{font-size:14px;color:#555;font-weight:700}
+.arcNext{margin-top:6px}
+.hitBanner{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:90;color:#fff;font-weight:900;font-size:17px;border-radius:12px;padding:12px 18px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:popIn .35s;max-width:92vw}
+.frozenOv{position:fixed;inset:0;z-index:95;background:rgba(160,220,255,.82);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#0b4a7a;font-weight:900;text-align:center}
+.frozenOv b{font-size:44px}.frozenOv .fz{font-size:64px}
+.hearts{display:inline-flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.hearts .on{color:#e21b3c}.hearts .on svg{fill:#e21b3c}.hearts .off{color:#bbb;opacity:.6}
+.duelBox{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:14px;padding:12px 18px}
+.duelBox.vs{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.duelBox.vs small{flex-basis:100%;text-align:center}
+.vsTx{font-size:30px;font-weight:900;color:#ffc21a;text-shadow:0 3px 0 #000}
+.duelRes{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 16px;font-weight:800;font-size:17px}
+.duelRes .hearts{background:#fff;border-radius:99px;padding:4px 10px}
+.brow .hearts{background:#fff;border-radius:99px;padding:2px 8px}
+.duelLog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:8px;position:relative;z-index:1;max-width:1000px}.duelLog .leadMsg{flex-basis:100%;margin-top:0}
+.duelItem{display:flex;align-items:center;gap:8px;background:#fff;color:#222;border-radius:99px;padding:4px 16px 4px 6px;font-weight:800;font-size:16px}
+@media (max-width:900px){.arcStage{grid-template-columns:1fr}.arcSide{display:none}}
 </style>
 </head>
 <body class="purple">
@@ -3605,7 +3674,7 @@ async function exportMine(){
 }
 
 /* ================= icons (Lucide, ISC licence) + custom art ================= */
-const ICONS = {"arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "bolt": "<path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "bot": "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />", "brain": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" /> <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" /> <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M19.967 17.484A4 4 0 0 1 18 18\" />", "cat": "<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z\" /> <path d=\"M8 14v.5\" /> <path d=\"M16 14v.5\" /> <path d=\"M11.25 16.25h1.5L12 17l-.75-.75Z\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-up": "<path d=\"m18 15-6-6-6 6\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "crosshair": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" /> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />", "diamond": "<path d=\"M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "dot": "<circle cx=\"12.1\" cy=\"12.1\" r=\"1\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />", "file-json": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1\" /> <path d=\"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1\" />", "file-spreadsheet": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M8 13h2\" /> <path d=\"M14 13h2\" /> <path d=\"M8 17h2\" /> <path d=\"M14 17h2\" />", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />", "ghost": "<path d=\"M9 10h.01\" /> <path d=\"M15 10h.01\" /> <path d=\"M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z\" />", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "import": "<path d=\"M12 3v12\" /> <path d=\"m8 11 4 4 4-4\" /> <path d=\"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "keyboard": "<path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />", "laugh": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "loader": "<path d=\"M12 2v4\" /> <path d=\"m16.2 7.8 2.9-2.9\" /> <path d=\"M18 12h4\" /> <path d=\"m16.2 16.2 2.9 2.9\" /> <path d=\"M12 18v4\" /> <path d=\"m4.9 19.1 2.9-2.9\" /> <path d=\"M2 12h4\" /> <path d=\"m4.9 4.9 2.9 2.9\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "lock-open": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "music": "<path d=\"M9 18V5l12-2v13\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" />", "option": "<path d=\"M3 3h6l6 18h6\" /> <path d=\"M14 3h7\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /> <path d=\"M4 3h.01\" /> <path d=\"M22 8h.01\" /> <path d=\"M15 2h.01\" /> <path d=\"M22 20h.01\" /> <path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /> <path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /> <path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /> <path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "pin": "<path d=\"M12 17v5\" /> <path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" />", "play": "<polygon points=\"6 3 20 12 6 21 6 3\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "scan-qr-code": "<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M17 8V7\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M7 17h.01\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\" /> <path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\" /> <path d=\"m18 14 4 4-4 4\" />", "skip-forward": "<polygon points=\"5 4 15 12 5 20 5 4\" /> <line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "smile-plus": "<path d=\"M22 11v1a10 10 0 1 1-9-10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" /> <path d=\"M16 5h6\" /> <path d=\"M19 2v6\" />", "space": "<path d=\"M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "sticker": "<path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\" /> <path d=\"M14 3v4a2 2 0 0 0 2 2h4\" /> <path d=\"M8 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M10 16s.8 1 2 1c1.3 0 2-1 2-1\" />", "table": "<path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "text": "<path d=\"M17 6.1H3\" /> <path d=\"M21 12.1H3\" /> <path d=\"M15.1 18H3\" />", "thumbs-up": "<path d=\"M7 10v12\" /> <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />", "trash-2": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "triangle": "<path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "type": "<polyline points=\"4 7 4 4 20 4 20 7\" /> <line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "view": "<path d=\"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2\" /> <circle cx=\"12\" cy=\"12\" r=\"1\" /> <path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\" />", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />", "volume-x": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\" /> <line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />"};
+const ICONS = {"arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-left-right": "<path d=\"M8 3 4 7l4 4\" /> <path d=\"M4 7h16\" /> <path d=\"m16 21 4-4-4-4\" /> <path d=\"M20 17H4\" />", "banana": "<path d=\"M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5\" /> <path d=\"M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z\" />", "bolt": "<path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "bot": "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />", "brain": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" /> <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" /> <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M19.967 17.484A4 4 0 0 1 18 18\" />", "cat": "<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z\" /> <path d=\"M8 14v.5\" /> <path d=\"M16 14v.5\" /> <path d=\"M11.25 16.25h1.5L12 17l-.75-.75Z\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "chevron-up": "<path d=\"m18 15-6-6-6 6\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "crosshair": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" /> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />", "diamond": "<path d=\"M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z\" />", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\" /> <path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\" /> <path d=\"M6 18h.01\" /> <path d=\"M10 14h.01\" /> <path d=\"M15 6h.01\" /> <path d=\"M18 9h.01\" />", "dot": "<circle cx=\"12.1\" cy=\"12.1\" r=\"1\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />", "file-json": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1\" /> <path d=\"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1\" />", "file-spreadsheet": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M8 13h2\" /> <path d=\"M14 13h2\" /> <path d=\"M8 17h2\" /> <path d=\"M14 17h2\" />", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9Z\" /> <path d=\"M11 3 8 9l4 13 4-13-3-6\" /> <path d=\"M2 9h20\" />", "ghost": "<path d=\"M9 10h.01\" /> <path d=\"M15 10h.01\" /> <path d=\"M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z\" />", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "import": "<path d=\"M12 3v12\" /> <path d=\"m8 11 4 4 4-4\" /> <path d=\"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "keyboard": "<path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />", "laugh": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "loader": "<path d=\"M12 2v4\" /> <path d=\"m16.2 7.8 2.9-2.9\" /> <path d=\"M18 12h4\" /> <path d=\"m16.2 16.2 2.9 2.9\" /> <path d=\"M12 18v4\" /> <path d=\"m4.9 19.1 2.9-2.9\" /> <path d=\"M2 12h4\" /> <path d=\"m4.9 4.9 2.9 2.9\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "lock-open": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "music": "<path d=\"M9 18V5l12-2v13\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" />", "option": "<path d=\"M3 3h6l6 18h6\" /> <path d=\"M14 3h7\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /> <path d=\"M4 3h.01\" /> <path d=\"M22 8h.01\" /> <path d=\"M15 2h.01\" /> <path d=\"M22 20h.01\" /> <path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /> <path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /> <path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /> <path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "pi": "<line x1=\"9\" x2=\"9\" y1=\"4\" y2=\"20\" /> <path d=\"M4 7c0-1.7 1.3-3 3-3h13\" /> <path d=\"M18 20c-1.7 0-3-1.3-3-3V4\" />", "pin": "<path d=\"M12 17v5\" /> <path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" />", "play": "<polygon points=\"6 3 20 12 6 21 6 3\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "rocket": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\" /> <path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\" /> <path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "scan-qr-code": "<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M17 8V7\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M7 17h.01\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\" /> <path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\" /> <path d=\"m18 14 4 4-4 4\" />", "skip-forward": "<polygon points=\"5 4 15 12 5 20 5 4\" /> <line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "smile-plus": "<path d=\"M22 11v1a10 10 0 1 1-9-10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" /> <path d=\"M16 5h6\" /> <path d=\"M19 2v6\" />", "snowflake": "<line x1=\"2\" x2=\"22\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"22\" /> <path d=\"m20 16-4-4 4-4\" /> <path d=\"m4 8 4 4-4 4\" /> <path d=\"m16 4-4 4-4-4\" /> <path d=\"m8 20 4-4 4 4\" />", "space": "<path d=\"M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "sticker": "<path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\" /> <path d=\"M14 3v4a2 2 0 0 0 2 2h4\" /> <path d=\"M8 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M10 16s.8 1 2 1c1.3 0 2-1 2-1\" />", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\" /> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\" /> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\" /> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\" /> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\" /> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\" /> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\" /> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\" />", "table": "<path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "text": "<path d=\"M17 6.1H3\" /> <path d=\"M21 12.1H3\" /> <path d=\"M15.1 18H3\" />", "thumbs-up": "<path d=\"M7 10v12\" /> <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />", "trash-2": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "triangle": "<path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "type": "<polyline points=\"4 7 4 4 20 4 20 7\" /> <line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "view": "<path d=\"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2\" /> <circle cx=\"12\" cy=\"12\" r=\"1\" /> <path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\" />", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />", "volume-x": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\" /> <line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />"};
 function icon(name, size=20, cls=""){
   const s = document.createElementNS("http://www.w3.org/2000/svg","svg");
   s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("width",size); s.setAttribute("height",size);
@@ -4398,7 +4467,10 @@ const MODES = {
   classic:    {icon:"zap",       color:"#46178f", name:"Classic",    desc:"Player vs player. Fast + correct = more points."},
   accuracy:   {icon:"crosshair", color:"#1368ce", name:"Accuracy",   desc:"No speed pressure. Every correct answer earns the same."},
   confidence: {icon:"dices",     color:"#e21b3c", name:"Confidence", desc:"Bet on yourself: sure & right = 1.5×, sure & wrong = lose points."},
-  team:       {icon:"users",     color:"#26890c", name:"Team",       desc:"Players join teams. Team score = average of members."}
+  team:       {icon:"users",     color:"#26890c", name:"Team",       desc:"Players join teams. Team score = average of members."},
+  treasure:   {icon:"gem",       color:"#d89e00", name:"Treasure Hunt", self:true, isNew:true, desc:"Self-paced. Every correct answer opens a chest: gold, ×2, ×3, steal, swap… or the Dino!"},
+  race:       {icon:"rocket",    color:"#ff3355", name:"Turbo Race",    self:true, isNew:true, desc:"Self-paced. Each correct answer = 1 meter. Power-ups: turbo, freeze, banana peels."},
+  duel:       {icon:"swords",    color:"#0aa3a3", name:"Duel Arena",    isNew:true, desc:"Battle 1-on-1 every question. Lose a duel, lose a heart. Most hearts left wins."}
 };
 const OPTS = [
   ["randQ","Randomize order of questions","",false],
@@ -4488,18 +4560,25 @@ function viewHostSetup(id){
   const saved = Store.get("hostopts", {});
   for (const [k,,,d] of OPTS) H.opt[k] = k in saved ? saved[k] : d;
   H.mode = Store.get("hostmode", "classic"); H.opt.teams = saved.teams || 2; H.opt.theme = saved.theme || "classroom";
+  H.opt.arcTime = saved.arcTime || 7; H.opt.raceGoal = saved.raceGoal || 20; H.opt.raceTime = saved.raceTime || 10; H.opt.energy = saved.energy || 5;
   const themeBox = el("div",{class:"themes"});
   const paintThemes = () => themeBox.replaceChildren(...Object.entries(THEMES).map(([k,t]) => el("button",{class:"themeOpt"+(H.opt.theme===k?" on":""), onclick:()=>{ H.opt.theme = k; paintThemes(); }}, themeThumb(k), el("span",{text:t.name}))));
   paintThemes();
   const modeBox = el("div",{class:"modes"});
   const paintModes = () => modeBox.replaceChildren(...Object.entries(MODES).map(([k,m]) =>
     el("button",{class:"mode"+(H.mode===k?" on":""), onclick:()=>{ H.mode = k; paintModes(); paintOpts(); }},
-      el("div",{class:"art", style:"background:"+m.color}, icon(m.icon,46)), el("div",{class:"tx"}, el("b",{text:m.name}), el("span",{text:m.desc})))));
+      el("div",{class:"art", style:"background:"+m.color}, icon(m.icon,46), m.isNew ? el("span",{class:"newTag", text:"NEW"}) : null), el("div",{class:"tx"}, el("b",{text:m.name}), el("span",{text:m.desc})))));
   const optBox = el("div",{class:"opts2"});
-  const paintOpts = () => optBox.replaceChildren(...OPTS.filter(([k]) => !(k==="streak" && H.mode==="confidence")).map(([k,label,sub]) => {
+  const selOpt = (label, key, vals, fmt) => el("div",{class:"tog"}, label, (() => { const s = el("select",{class:"fin", style:"width:auto"}, ...vals.map(n=>el("option",{value:n,text:fmt(n)}))); s.value = String(H.opt[key]); s.addEventListener("change",()=>H.opt[key] = Number(s.value)); return s; })());
+  const hideSelf = ["randQ","streak","autoplay","showText"];
+  const paintOpts = () => optBox.replaceChildren(...OPTS.filter(([k]) => !(k==="streak" && H.mode==="confidence") && !(MODES[H.mode].self && hideSelf.includes(k))).map(([k,label,sub]) => {
     const sw = el("div",{class:"switch"+(H.opt[k]?" on":"")});
     return el("button",{class:"tog", onclick:()=>{ H.opt[k] = !H.opt[k]; sw.classList.toggle("on", H.opt[k]); }}, el("div",{}, label, sub ? el("small",{text:sub}) : null), sw);
-  }), H.mode === "team" ? el("div",{class:"tog"}, "Number of teams", (() => { const s = el("select",{class:"fin", style:"width:auto"}, ...[2,3,4,5,6].map(n=>el("option",{value:n,text:n+" teams"}))); s.value = String(H.opt.teams); s.addEventListener("change",()=>H.opt.teams = Number(s.value)); return s; })()) : null);
+  }), H.mode === "treasure" ? selOpt("Game length", "arcTime", [3,5,7,10,15,20], n=>n+" minutes") : null,
+     H.mode === "race" ? selOpt("Race length", "raceGoal", [10,15,20,30,40,50], n=>n+" meters") : null,
+     H.mode === "race" ? selOpt("Time limit", "raceTime", [5,8,10,15,20], n=>n+" minutes") : null,
+     H.mode === "duel" ? selOpt("Starting hearts", "energy", [1,3,5,7,10], n=>n+(n>1?" hearts":" heart")) : null,
+     H.mode === "team" ? el("div",{class:"tog"}, "Number of teams", (() => { const s = el("select",{class:"fin", style:"width:auto"}, ...[2,3,4,5,6].map(n=>el("option",{value:n,text:n+" teams"}))); s.value = String(H.opt.teams); s.addEventListener("change",()=>H.opt.teams = Number(s.value)); return s; })()) : null);
   paintModes(); paintOpts();
   const err = el("div",{class:"err"});
   const startBtn = el("button",{class:"btn dark lg"}, ...ic("play","Start game",22));
@@ -4591,12 +4670,13 @@ function hostOnMsg(pid, m){
         team = Number.isInteger(m.team) && m.team >= 0 && m.team < H.teams.length ? m.team : null;
         if (team === null){ const counts = H.teams.map((_,i)=>[...H.players.values()].filter(p=>p.team===i).length); team = counts.indexOf(Math.min(...counts)); }
       }
-      H.players.set(pid, {name, score:0, streak:0, correct:0, connected:true, last:null, team, hist:[], av: cleanAvatar(m.av)});
+      H.players.set(pid, {name, score:0, streak:0, correct:0, connected:true, last:null, team, hist:[], av: cleanAvatar(m.av), energy: H.opt.energy || 5, wins:0});
       if (H.phase === "lobby") Sound.join();
     }
     const p = H.players.get(pid);
     H.net.send(pid, {t:"joined", name:p.name, score:p.score, pin:H.pin, team: p.team!=null ? H.teams[p.team] : null, reactions:H.opt.reactions});
     if (H.phase === "lobby") renderLobby();
+    else if (H.phase === "arcade"){ arcResume(pid); H.arc.dirty = true; }
     else if (H.phase === "question" && !H.answers.has(pid)) H.net.send(pid, qMsg());
     else H.net.send(pid, {t:"wait", title:"Get ready…", text:"You'll join from the next question"});
     return;
@@ -4607,6 +4687,7 @@ function hostOnMsg(pid, m){
     const now = Date.now(); if (now - (H.lastReact.get(pid)||0) < 700) return; H.lastReact.set(pid, now);
     if (H.phase !== "question") floatEmoji(m.e); return;
   }
+  if (H.phase === "arcade"){ arcOnMsg(pid, m); return; }
   if (m.t === "ans" && H.phase === "question" && m.qi === H.qi && !H.answers.has(pid)){
     const q = H.game[H.qi]; const a = m.ans || {};
     const ans = {};
@@ -4637,7 +4718,7 @@ function startGame(){
   if (H.opt.randQ) qs = shuffle(qs);
   if (H.opt.randA) qs.forEach(q => { if (q.type === "quiz" || q.type === "poll") q.options = shuffle(q.options); });
   H.game = qs; H.qi = -1; H.log = []; H.prevRanks = new Map();
-  for (const p of H.players.values()){ p.score = 0; p.streak = 0; p.correct = 0; p.last = null; p.hist = []; }
+  for (const p of H.players.values()){ p.score = 0; p.streak = 0; p.correct = 0; p.last = null; p.hist = []; p.energy = H.opt.energy || 5; p.wins = 0; p.duel = null; }
   H.teams.forEach(t => t.score = 0);
   Sound.stopMusic();
   broadcast({t:"wait", title:"Get ready!", text:"The game is starting…"});
@@ -4649,9 +4730,9 @@ function startGame(){
     hostView("purple", hostBar(), el("div",{class:"center", style:"gap:34px"},
       el("div",{class:"readyTitle", text:H.quiz.title}),
       el("div",{class:"diamond"}, el("div",{class:"dInner"}, num)),
-      el("div",{class:"pillTag", text: H.game.length + " questions · " + MODES[H.mode].name + " mode"})));
+      el("div",{class:"pillTag", text: (isArc() ? (H.mode === "race" ? "First to " + (H.opt.raceGoal||20) + " m" : (H.opt.arcTime||7) + " minutes") : H.game.length + " questions") + " · " + MODES[H.mode].name})));
     let n = 3; Sound.tick();
-    const step = () => { n--; if (n <= 0){ nextQuestion(); return; } num.textContent = String(n); num.style.animation = "none"; void num.offsetWidth; num.style.animation = ""; Sound.tick(); H.timerId = setTimeout(step, 1000); };
+    const step = () => { n--; if (n <= 0){ if (isArc()) arcStart(); else nextQuestion(); return; } num.textContent = String(n); num.style.animation = "none"; void num.offsetWidth; num.style.animation = ""; Sound.tick(); H.timerId = setTimeout(step, 1000); };
     H.timerId = setTimeout(step, 1000);
   }, 1800);
 }
@@ -4672,7 +4753,8 @@ function nextQuestion(){
   const q = H.game[H.qi];
   H.phase = "intro"; H.answers.clear();
   H.pq = publicQuestion(q, {conf: H.mode === "confidence", showCount: H.opt.showCount});
-  broadcast({t:"intro", qi:H.qi, total:H.game.length, type:q.type, points:q.points});
+  if (H.mode === "duel") duelPair();
+  broadcast((pid,p) => ({t:"intro", qi:H.qi, total:H.game.length, type:q.type, points:q.points, duel: H.mode === "duel" ? duelInfo(pid,p) : null}));
   if (q.type === "slide") return showSlide(q);
   const introMs = clamp(2200 + q.text.length*35, 3000, 5500);
   const img = safeImg(q.image);
@@ -4736,7 +4818,43 @@ function tick(){
   if (left <= 0) return endQuestion();
   H.timerId = setTimeout(tick, 1000 - ((Date.now() - H.qStart) % 1000) + 5);
 }
-function ranking(){ return [...H.players.entries()].sort((a,b)=>b[1].score - a[1].score); }
+function rankVal(p){ return H.mode === "duel" ? (p.energy||0)*1e7 + (p.wins||0)*1e4 + p.score : H.mode === "treasure" && H.phase === "arcade" ? p.gold : H.mode === "race" && H.phase === "arcade" ? p.pos : p.score; }
+function ranking(){ return [...H.players.entries()].sort((a,b)=>rankVal(b[1]) - rankVal(a[1])); }
+/* ---------- Duel Arena ---------- */
+function duelPair(){
+  const alive = shuffle(livePlayers().filter(([,p])=>p.energy > 0).map(([id])=>id));
+  H.pairs = []; H.bye = null;
+  for (let i=0; i+1<alive.length; i+=2) H.pairs.push([alive[i], alive[i+1]]);
+  if (alive.length % 2) H.bye = alive[alive.length-1];
+  for (const p of H.players.values()) p.duel = null;
+}
+function duelOpp(pid){ for (const [a,b] of H.pairs||[]){ if (a===pid) return b; if (b===pid) return a; } return null; }
+function duelInfo(pid,p){ const o = duelOpp(pid); return {opp: o ? H.players.get(o).name : null, oppAv: o ? H.players.get(o).av : null, bye: H.bye === pid, out: p.energy <= 0, energy:p.energy, max:H.opt.energy||5}; }
+function duelResolve(){
+  H.duelLog = [];
+  for (const [a,b] of H.pairs||[]){
+    const pa = H.players.get(a), pb = H.players.get(b); if (!pa || !pb) continue;
+    const aa = H.answers.get(a), ab = H.answers.get(b);
+    const ca = pa.last && pa.last.kind === "correct", cb = pb.last && pb.last.kind === "correct";
+    let win = null;
+    if (ca && !cb) win = a; else if (cb && !ca) win = b;
+    else if (ca && cb) win = (aa ? aa.frac : 1) <= (ab ? ab.frac : 1) ? a : b;
+    const set = (id, p, o, res) => { p.duel = {opp:o.name, oppAv:o.av, res, energy:p.energy, max:H.opt.energy||5}; };
+    if (win){ const w = H.players.get(win), l = win === a ? pb : pa; l.energy = Math.max(0, l.energy-1); w.wins++;
+      set(win, w, l, ca && cb ? "faster" : "won"); set(win===a?b:a, l, w, ca && cb ? "slower" : "lost"); H.duelLog.push({w:w.name, l:l.name, wAv:w.av, lAv:l.av}); }
+    else { pa.energy = Math.max(0, pa.energy-1); pb.energy = Math.max(0, pb.energy-1); set(a, pa, pb, "both"); set(b, pb, pa, "both"); H.duelLog.push({w:null, a:pa.name, b:pb.name}); }
+    pa.duel.energy = pa.energy; pb.duel.energy = pb.energy;
+  }
+  if (H.bye){ const p = H.players.get(H.bye); if (p) p.duel = {res:"bye", energy:p.energy, max:H.opt.energy||5}; }
+  for (const p of H.players.values()) if (!p.duel && p.energy <= 0) p.duel = {res:"out", energy:0, max:H.opt.energy||5};
+}
+function heartsEl(n, max){ return el("span",{class:"hearts"}, ...Array.from({length:max}, (_,i)=>el("span",{class: i < n ? "on" : "off"}, icon("heart",20)))); }
+function duelSummaryEl(){
+  const log = (H.duelLog||[]).slice(0,3);
+  const alive = [...H.players.values()].filter(p=>p.energy>0).length;
+  return el("div",{class:"duelLog"}, ...log.map(d => d.w ? el("div",{class:"duelItem"}, avatarSvg(d.wAv,34,"party"), el("b",{text:d.w}), icon("swords",18), el("span",{text:"beat " + d.l})) : el("div",{class:"duelItem"}, icon("swords",18), el("span",{text:d.a + " & " + d.b + " both missed"}))),
+    el("div",{class:"leadMsg", text: alive + " player" + (alive===1?"":"s") + " still have hearts"}));
+}
 function teamScores(){
   H.teams.forEach((t,i) => { const mem = [...H.players.values()].filter(p=>p.team===i); t.score = mem.length ? Math.round(mem.reduce((s,p)=>s+p.score,0)/mem.length) : 0; t.members = mem.length; });
   return H.teams.map((t,i)=>({...t, i})).sort((a,b)=>b.score-a.score);
@@ -4761,6 +4879,7 @@ function endQuestion(){
     p.hist.push(QTYPES[q.type].scored ? v.kind : "info");
     rec.answers.push({name:p.name, a, kind:v.kind});
   }
+  if (H.mode === "duel" && QTYPES[q.type].scored) duelResolve();
   rec.pct = Math.round(100*correctN/Math.max(1,H.players.size));
   rec.answered = answeredN;
   H.log.push(rec);
@@ -4771,7 +4890,7 @@ function endQuestion(){
     const ahead = idx > 0 ? order[idx-1][1] : null;
     const tr = teams ? teams.findIndex(t=>t.i===p.team) : -1;
     H.net.send(pid, {t:"res", kind:p.last.kind, pts:p.last.pts, bonus:p.last.bonus, score:p.score, streak:p.streak, rank:idx+1, of:order.length,
-      behind: ahead ? {name:ahead.name, by:ahead.score - p.score} : null, correct:summary, explain:q.explain||"", teamRank: tr >= 0 ? tr+1 : null, answered:p.last.answered});
+      behind: ahead && H.mode !== "duel" ? {name:ahead.name, by:ahead.score - p.score} : null, correct:summary, duel: H.mode === "duel" ? p.duel : null, explain:q.explain||"", teamRank: tr >= 0 ? tr+1 : null, answered:p.last.answered});
   });
   showReveal(q, rec);
 }
@@ -4831,6 +4950,7 @@ function afterReveal(){
   clearTimeout(H.autoId);
   if (H.phase !== "reveal") return;
   if (H.qi + 1 >= H.game.length) return finalResults();
+  if (H.mode === "duel" && H.players.size > 1 && [...H.players.values()].filter(p=>p.energy>0).length <= 1) return finalResults();
   if (!QTYPES[H.game[H.qi].type].scored) return nextQuestion();
   showBoard();
 }
@@ -4846,9 +4966,10 @@ function showBoard(){
       const prev = H.prevRanks.get(id); const up = prev != null && prev > i ? prev - i : 0;
       return el("div",{class:"brow", style:`animation-delay:${(4-i)*.12}s`},
         el("span",{class:"nm"}, avatarSvg(p.av, 44, p.last && p.last.kind === "correct" ? (p.streak >= 3 ? "party" : "happy") : p.last && p.last.kind === "partial" ? "thinking" : "sad", "rowAv"), p.name, up ? el("span",{class:"mv"}, icon("chevron-up",18), String(up)) : null, p.streak >= 3 ? el("span",{class:"fl"}, icon("flame",14), String(p.streak)) : null),
-        el("span",{}, String(p.score)));
+        H.mode === "duel" ? heartsEl(p.energy, H.opt.energy||5) : el("span",{}, String(p.score)));
     });
-    if (order.length > 1){ const [a,b] = [order[0][1], order[1][1]]; lead = el("div",{class:"leadMsg", text: a.score === b.score ? "It's a tie at the top!" : a.name + " is on fire with a " + (a.score-b.score) + " point lead!"}); }
+    if (H.mode === "duel") lead = duelSummaryEl();
+    else if (order.length > 1){ const [a,b] = [order[0][1], order[1][1]]; lead = el("div",{class:"leadMsg", text: a.score === b.score ? "It's a tie at the top!" : a.name + " is on fire with a " + (a.score-b.score) + " point lead!"}); }
   }
   hostView("purple", ...hTop(el("button",{class:"btn sm", onclick:nextQuestion}, ...ic("chevron-right","Next",18))),
     el("div",{class:"sbTitle", text:"Scoreboard"}), el("div",{class:"board"}, ...rows), lead);
@@ -4861,16 +4982,19 @@ function finalResults(){
   H.phase = "final"; Sound.stopMusic();
   const order = ranking(); const teams = H.mode === "team" ? teamScores() : null;
   const scoredCount = H.log.filter(r=>r.scored).length;
-  order.forEach(([pid,p],idx) => p.connected && H.net.send(pid, {t:"final", rank:idx+1, of:order.length, score:p.score, correct:p.correct, total:scoredCount,
+  const unit = H.mode === "treasure" ? "gold" : H.mode === "race" ? "meters" : "points";
+  order.forEach(([pid,p],idx) => p.connected && H.net.send(pid, {t:"final", rank:idx+1, of:order.length, score:p.score, correct:p.correct, total: isArc() ? p.atts||0 : scoredCount, unit, hearts: H.mode === "duel" ? p.energy : null, hmax: H.opt.energy || 5,
     team: teams ? (()=>{ const ti = teams.findIndex(t=>t.i===p.team); return {rank:ti+1, name:teams[ti].name}; })() : null}));
   if (H.log.length){
-    const players = order.map(([,p]) => ({name:p.name, score:p.score, correct:p.correct, acc: scoredCount ? Math.round(100*p.correct/scoredCount) : 0, team: p.team!=null ? H.teams[p.team].name : ""}));
+    const players = order.map(([,p]) => ({name:p.name, score:p.score, correct:p.correct, acc: isArc() ? (p.atts ? Math.round(100*p.correct/p.atts) : 0) : scoredCount ? Math.round(100*p.correct/scoredCount) : 0, team: p.team!=null ? H.teams[p.team].name : ""}));
     const qrows = H.log.map(r => ({text:r.text, type:r.type, scored:r.scored, pct:r.pct, answered:r.answered}));
     const sc = qrows.filter(q=>q.scored);
     Store.addReport({id:uid(), quizId:H.quiz.id, title:H.quiz.title, date:Date.now(), mode:H.mode, players, questions:qrows, scoredCount,
       avg: sc.length ? Math.round(sc.reduce((s,q)=>s+q.pct,0)/sc.length) : 0});
   }
-  const podEntries = teams ? teams.slice(0,3).map(t=>({name:t.name, a:t.score+" pts", b:t.members+" players"})) : order.slice(0,3).map(([,p])=>({name:p.name, a:p.score+" pts", b:p.correct+" out of "+scoredCount, av:p.av}));
+  const podEntries = teams ? teams.slice(0,3).map(t=>({name:t.name, a:t.score+" pts", b:t.members+" players"})) : order.slice(0,3).map(([,p])=>({name:p.name, av:p.av,
+    a: H.mode === "treasure" ? fmtN(p.score)+" gold" : H.mode === "race" ? p.score+" m" : H.mode === "duel" ? p.energy+" ♥ left" : p.score+" pts",
+    b: isArc() ? p.correct+" correct" : H.mode === "duel" ? p.wins+" duels won" : p.correct+" out of "+scoredCount}));
   const slots = [1,0,2].filter(i=>podEntries[i]);
   const heights = {0:"78%",1:"60%",2:"46%"};
   const pods = slots.map(i => el("div",{class:"pod"}, podEntries[i].av ? avatarSvg(podEntries[i].av, 120, i===0 ? "party" : "happy", "podAv") : null, el("div",{class:"nm", text:podEntries[i].name}),
@@ -4891,6 +5015,389 @@ function tickScale(sl, val){
   const box = el("div",{class:"ticks"});
   for (let i=0;i<=n;i++){ const v = sl.min + span*i/n; box.append(el("i",{class: i % Math.max(1,Math.round(n/5)) === 0 ? "maj" : ""})); }
   return el("div",{class:"tickWrap"}, box, el("div",{class:"tickLims"}, el("span",{text:String(sl.min)}), el("span",{text:String(sl.max) + (sl.unit ? " " + sl.unit : "")})));
+}
+
+/* ================= ARCADE: self-paced modes (Treasure Hunt, Turbo Race) ================= */
+function isArc(){ return !!(MODES[H.mode] && MODES[H.mode].self); }
+function fmtN(n){ n = Math.round(n||0); return n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"") + "M" : n >= 1e4 ? Math.round(n/1000) + "K" : String(n); }
+
+/* ---- Treasure Hunt chests (our own characters, odds modelled on classic chest games) ---- */
+const CHEST_TABLE = [["gold10",5],["gold20",12],["gold30",16],["gold40",14],["gold50",12],["gold100",7],
+  ["double",9],["triple",4],["lose25",3],["lose50",1.5],["swap",2.5],["take10",5],["take25",4],["nothing",3],["hoard",1.5]];
+const CHEST_INFO = {
+  gold:    {color:"#d89e00", av:{c:17,a:0,s:2},  emo:"happy",    title:o=>"+" + o.n + " gold"},
+  double:  {color:"#864cbf", av:{c:16,a:7,s:5},  emo:"party",    title:()=>"Double gold!", sub:"The Unicorn doubled everything you have"},
+  triple:  {color:"#1368ce", av:{c:12,a:4,s:6},  emo:"party",    title:()=>"TRIPLE gold!!", sub:"Big Brain move — ×3"},
+  lose25:  {color:"#26890c", av:{c:10,a:12,s:3}, emo:"happy",    title:()=>"Germs! −25%", sub:"The Microbe ran off with a quarter of your gold"},
+  lose50:  {color:"#e21b3c", av:{c:15,a:1,s:0},  emo:"party",    title:()=>"Dino attack! −50%", sub:"Half your gold went into the Dino's hoard"},
+  take10:  {color:"#ff7a00", av:{c:3,a:11,s:4},  emo:"happy",    title:()=>"Take 10%", sub:"Choose who to take from"},
+  take25:  {color:"#d89e00", av:{c:1,a:11,s:7},  emo:"party",    title:()=>"Take 25%", sub:"Choose who to take from"},
+  swap:    {color:"#0aa3a3", av:{c:14,a:13,s:1}, emo:"party",    title:()=>"SWAP!", sub:"Swap your gold with anyone"},
+  nothing: {color:"#6b6b6b", av:{c:9,a:10,s:2},  emo:"thinking", title:()=>"Nothing here…", sub:"Just dust and an owl"},
+  hoard:   {color:"#e21b3c", av:{c:15,a:2,s:0},  emo:"shocked",  title:()=>"The Dino's hoard!", sub:"You found everything the Dino collected"}
+};
+function rollChest(){
+  const tot = CHEST_TABLE.reduce((s,[,w])=>s+w,0); let r = Math.random()*tot;
+  for (const [k,w] of CHEST_TABLE){ if ((r -= w) <= 0) return k; } return "gold30";
+}
+/* ---- Turbo Race power-ups ---- */
+const POWERS = {
+  turbo:  {name:"Turbo boost", text:"+3 meters!", icon:"rocket", color:"#ff7a00", w:30},
+  sauce:  {name:"Hot sauce",   text:"Your next 3 answers count double", icon:"flame", color:"#e21b3c", w:20},
+  freeze: {name:"Freeze ray",  text:"Freezes the player ahead of you for 6 s", icon:"snowflake", color:"#1368ce", w:18},
+  banana: {name:"Banana peel", text:"The leader slips back 2 m", icon:"banana", color:"#d89e00", w:17},
+  shield: {name:"Shield",      text:"Blocks the next attack on you", icon:"shield", color:"#26890c", w:15}
+};
+function rollPower(){ const e = Object.entries(POWERS); let r = Math.random()*e.reduce((s,[,p])=>s+p.w,0); for (const [k,p] of e){ if ((r -= p.w) <= 0) return k; } return "turbo"; }
+
+/* ================= HOST side ================= */
+function arcInitPlayer(p){
+  const n = H.arc.game.length;
+  Object.assign(p, {gold:0, pos:0, atts:0, correct:0, score:0, order: shuffle([...Array(n).keys()]), k:0, qi:-1, st:"idle", pend:null, frozenUntil:0, shield:false, sauce:0});
+}
+function arcStat(p){ return H.mode === "treasure" ? {gold:p.gold} : {pos:p.pos, goal:H.arc.goal, sauce:p.sauce, shield:p.shield}; }
+function arcRemaining(){ return H.arc.endsAt ? Math.max(0, H.arc.endsAt - Date.now()) : null; }
+function arcStart(){
+  const game = H.game.filter(q => QTYPES[q.type].scored);
+  if (!game.length){ toast("This mode needs scored questions (not only polls or slides)"); return finalResults(); }
+  const mins = H.mode === "treasure" ? (H.opt.arcTime || 7) : (H.opt.raceTime || 10);
+  H.arc = {game, goal: H.opt.raceGoal || 20, endsAt: Date.now() + mins*60000, pot:0, stat: game.map(()=>({a:0,c:0})), dirty:true, lanes:new Map(), feed:[], winner:null};
+  H.phase = "arcade";
+  for (const p of H.players.values()) arcInitPlayer(p);
+  arcRender();
+  for (const [pid,p] of H.players) if (p.connected) arcNextQ(pid);
+  if (H.opt.music) Sound.music("game");
+  clearInterval(H.timerId);
+  H.timerId = setInterval(arcClock, 250);
+}
+function arcSendQ(pid){
+  const p = H.players.get(pid); if (!p) return;
+  if (p.bot){ arcBotSchedule(pid); return; }
+  const q = H.arc.game[p.qi];
+  H.net.send(pid, {t:"aq", n:p.k, pq: publicQuestion(q, {showCount:true}), stat: arcStat(p), remaining: arcRemaining(), mode:H.mode});
+}
+function arcNextQ(pid){
+  const p = H.players.get(pid); if (!p || H.phase !== "arcade") return;
+  const wait = p.frozenUntil - Date.now();
+  if (wait > 0){ setTimeout(() => arcNextQ(pid), wait + 50); return; }
+  const n = H.arc.game.length;
+  if (p.k > 0 && p.k % n === 0) p.order = shuffle(p.order);
+  p.qi = p.order[p.k % n]; p.k++; p.st = "q";
+  arcSendQ(pid);
+}
+function arcResume(pid){
+  const p = H.players.get(pid); if (!p) return;
+  if (p.order == null) arcInitPlayer(p);
+  if (p.st === "q") arcSendQ(pid);
+  else if (p.st === "chest") H.net.send(pid, {t:"ares", kind:"correct", chest:true, stat:arcStat(p), correct:[], explain:""});
+  else if (p.st === "target") arcSendPick(pid);
+  else arcNextQ(pid);
+}
+function arcFeed(text, iconName, color){
+  H.arc.feed.unshift({text, icon:iconName, color, id:uid()}); H.arc.feed = H.arc.feed.slice(0,6); H.arc.dirty = true;
+}
+function arcOnMsg(pid, m){
+  const p = H.players.get(pid); if (!p || H.phase !== "arcade" || H.arc.winner) return;
+  if (m.t === "aans" && p.st === "q"){
+    const q = H.arc.game[p.qi]; const a = m.ans || {};
+    const ans = {};
+    if (Array.isArray(a.picks)) ans.picks = [...new Set(a.picks.map(Number).filter(i=>Number.isInteger(i) && i>=0 && i<(q.options||[]).length))];
+    if (typeof a.text === "string") ans.text = a.text.slice(0,40);
+    if (typeof a.value === "number" && isFinite(a.value)) ans.value = a.value;
+    if (Array.isArray(a.order)) ans.order = a.order.map(Number).slice(0,6);
+    const v = judge(q, ans); const ok = v.kind === "correct";
+    p.atts++; H.arc.stat[p.qi].a++;
+    if (ok){ p.correct++; H.arc.stat[p.qi].c++; }
+    const base = {t:"ares", kind: ok ? "correct" : (v.kind === "partial" ? "partial" : "wrong"), correct: ok ? [] : correctSummary(q), explain: q.explain || ""};
+    if (H.mode === "treasure"){
+      p.st = ok ? "chest" : "wait";
+      return H.net.send(pid, {...base, chest: ok, stat: arcStat(p)});
+    }
+    // race
+    p.st = "wait";
+    if (!ok) return H.net.send(pid, {...base, stat: arcStat(p)});
+    const gain = p.sauce > 0 ? 2 : 1; if (p.sauce > 0) p.sauce--;
+    p.pos += gain; H.arc.dirty = true;
+    let power = null;
+    if (p.correct % 3 === 0 || Math.random() < .2) power = arcUsePower(pid, rollPower());
+    H.net.send(pid, {...base, gain, power, stat: arcStat(p)});
+    arcCheckFinish(pid);
+    return;
+  }
+  if (m.t === "chest" && p.st === "chest" && H.mode === "treasure"){
+    let o = rollChest();
+    const others = [...H.players].filter(([id,x]) => id !== pid);
+    if ((o === "swap" || o.startsWith("take")) && !others.length) o = "gold30";
+    if (o === "hoard" && H.arc.pot <= 0) o = "gold50";
+    if (o === "swap" || o.startsWith("take")){ p.st = "target"; p.pend = o; p.pick = clamp(Number(m.i)||0,0,2); return arcSendPick(pid); }
+    return arcApplyChest(pid, o, null, clamp(Number(m.i)||0,0,2));
+  }
+  if (m.t === "target" && p.st === "target"){
+    let target = null; for (const [id,x] of H.players) if (id !== pid && x.name === m.name) target = id;
+    if (!target){ const others = [...H.players].filter(([id]) => id !== pid).sort((a,b)=>b[1].gold-a[1].gold); target = others.length ? others[0][0] : null; }
+    if (!target) return arcApplyChest(pid, "gold30", null, p.pick);
+    return arcApplyChest(pid, p.pend, target, p.pick);
+  }
+  if (m.t === "next" && (p.st === "wait" || p.st === "done")) return arcNextQ(pid);
+}
+function arcSendPick(pid){
+  const p = H.players.get(pid);
+  const list = [...H.players].filter(([id]) => id !== pid).sort((a,b)=>b[1].gold-a[1].gold).slice(0,30).map(([,x]) => ({name:x.name, gold:x.gold, av:x.av}));
+  H.net.send(pid, {t:"pick", o:p.pend, list, stat:arcStat(p)});
+}
+function arcApplyChest(pid, o, targetId, idx){
+  const p = H.players.get(pid); const before = p.gold; const t = targetId ? H.players.get(targetId) : null;
+  let n = 0, victimMsg = null;
+  if (o.startsWith("gold")){ n = Number(o.slice(4)); p.gold += n; }
+  else if (o === "double"){ p.gold *= 2; if (p.gold > 0) arcFeed(p.name + " doubled their gold!", "sparkles", "#864cbf"); }
+  else if (o === "triple"){ p.gold *= 3; if (p.gold > 0) arcFeed(p.name + " TRIPLED their gold!", "sparkles", "#1368ce"); }
+  else if (o === "lose25" || o === "lose50"){ const loss = Math.floor(p.gold * (o === "lose25" ? .25 : .5)); p.gold -= loss; H.arc.pot += loss; if (loss) arcFeed((o === "lose50" ? "The Dino" : "Germs") + " took " + fmtN(loss) + " gold from " + p.name, "flame", "#e21b3c"); }
+  else if (o === "take10" || o === "take25"){
+    const amt = Math.floor(t.gold * (o === "take10" ? .1 : .25)); t.gold -= amt; p.gold += amt;
+    arcFeed(p.name + " took " + fmtN(amt) + " gold from " + t.name, "hand", "#ff7a00");
+    victimMsg = {t:"hit", text: p.name + " took " + fmtN(amt) + " of your gold!", color:"#e21b3c", stat:null};
+  }
+  else if (o === "swap"){ [p.gold, t.gold] = [t.gold, p.gold]; arcFeed(p.name + " swapped gold with " + t.name + "!", "arrow-left-right", "#0aa3a3");
+    victimMsg = {t:"hit", text: p.name + " swapped gold with you!", color:"#0aa3a3", stat:null}; }
+  else if (o === "hoard"){ n = H.arc.pot; p.gold += n; H.arc.pot = 0; arcFeed(p.name + " found the Dino's hoard: +" + fmtN(n) + "!", "gem", "#e21b3c"); }
+  if (t && victimMsg){ victimMsg.stat = arcStat(t); H.net.send(targetId, victimMsg); }
+  p.st = "done"; p.pend = null; H.arc.dirty = true;
+  H.net.send(pid, {t:"chestRes", o, n, idx, delta: p.gold - before, target: t ? t.name : null, stat: arcStat(p)});
+}
+function arcUsePower(pid, k){
+  const p = H.players.get(pid); const pw = POWERS[k];
+  const others = [...H.players].filter(([id,x]) => id !== pid);
+  const res = {k, name:pw.name, icon:pw.icon, color:pw.color, text:pw.text};
+  const hit = (tid, apply, msg) => {
+    const t = H.players.get(tid);
+    if (t.shield){ t.shield = false; res.text = t.name + "'s shield blocked it!"; H.net.send(tid, {t:"hit", text:"Your shield blocked " + p.name + "'s " + pw.name + "!", color:"#26890c", stat:arcStat(t)}); return; }
+    apply(t); res.text = msg(t); H.net.send(tid, {t:"hit", text: p.name + " hit you with " + pw.name + "!", color:pw.color, stat:arcStat(t)});
+  };
+  if (k === "turbo"){ p.pos += 3; arcFeed(p.name + " used Turbo boost!", "rocket", pw.color); }
+  else if (k === "sauce"){ p.sauce = 3; arcFeed(p.name + " is on Hot sauce!", "flame", pw.color); }
+  else if (k === "shield"){ p.shield = true; }
+  else if (k === "freeze"){
+    if (!others.length){ p.pos += 3; res.k = "turbo"; Object.assign(res, POWERS.turbo, {k:"turbo", text:"+3 meters!"}); }
+    else {
+      const ahead = others.filter(([,x]) => x.pos > p.pos).sort((a,b)=>a[1].pos-b[1].pos);
+      const [tid] = ahead.length ? ahead[0] : others.sort((a,b)=>b[1].pos-a[1].pos)[0];
+      hit(tid, t => { t.frozenUntil = Date.now() + 6000; if (!t.bot) H.net.send(tid, {t:"frozen", ms:6000, by:p.name}); }, t => t.name + " is frozen for 6 s!");
+      arcFeed(p.name + " froze " + H.players.get(tid).name + "!", "snowflake", pw.color);
+    }
+  }
+  else if (k === "banana"){
+    const lead = [...H.players].filter(([id]) => id !== pid).sort((a,b)=>b[1].pos-a[1].pos)[0];
+    if (!lead){ p.pos += 3; Object.assign(res, POWERS.turbo, {k:"turbo", text:"+3 meters!"}); }
+    else { hit(lead[0], t => { t.pos = Math.max(0, t.pos - 2); }, t => t.name + " slipped back 2 m!"); arcFeed(lead[1].name + " slipped on " + p.name + "'s banana!", "banana", pw.color); }
+  }
+  H.arc.dirty = true;
+  return res;
+}
+function arcCheckFinish(pid){
+  const p = H.players.get(pid);
+  if (H.mode === "race" && p.pos >= H.arc.goal && !H.arc.winner){ H.arc.winner = pid; arcFeed(p.name + " crossed the finish line!", "flag", "#26890c"); arcPaint(); setTimeout(arcEnd, 1500); }
+}
+function arcClock(){
+  if (H.phase !== "arcade") return;
+  const left = arcRemaining();
+  const tEl = $("arcTime");
+  if (tEl){ const s = Math.ceil(left/1000); tEl.textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); tEl.parentElement.classList.toggle("low", s <= 30); }
+  if (left <= 0) return arcEnd();
+  if (H.arc.dirty) arcPaint();
+}
+function arcEnd(){
+  if (H.phase !== "arcade") return;
+  clearInterval(H.timerId); clearBotTimers();
+  for (const p of H.players.values()) p.score = H.mode === "treasure" ? p.gold : p.pos;
+  H.log = H.arc.game.map((q,i) => ({text:q.text, type:q.type, scored:true, pct: H.arc.stat[i].a ? Math.round(100*H.arc.stat[i].c/H.arc.stat[i].a) : 0, answered:H.arc.stat[i].a}));
+  finalResults();
+}
+/* ---- host screen ---- */
+function arcRender(){
+  const m = MODES[H.mode];
+  const goalTxt = H.mode === "race" ? "First to " + H.arc.goal + " m wins" : "Most gold wins";
+  hostView("purple", hostBar(),
+    el("div",{class:"hTop"},
+      el("span",{class:"arcMode", style:"background:"+m.color}, icon(m.icon,20), m.name),
+      el("span",{class:"arcClock"}, icon("timer",22), el("b",{id:"arcTime", text:""})),
+      el("div",{class:"row"}, el("span",{class:"pillTag", text:goalTxt}),
+        el("button",{class:"btn sm", onclick:()=>{ if (confirmBox("End the game now and show results?")) arcEnd(); }}, ...ic("square","End",16)))),
+    el("div",{class:"arcStage"}, el("div",{class:"arcMain", id:"arcMain"}), el("div",{class:"arcSide"}, el("div",{id:"arcPot"}), el("div",{class:"arcFeed", id:"arcFeed"}))));
+  H.arc.lanes = new Map();
+  arcPaint(); arcClock();
+}
+function arcPaint(){
+  H.arc.dirty = false;
+  const main = $("arcMain"); if (!main) return;
+  const all = [...H.players].filter(([,p]) => p.connected || p.gold || p.pos);
+  if (H.mode === "treasure"){
+    const order = all.sort((a,b)=>b[1].gold-a[1].gold).slice(0,12);
+    main.replaceChildren(el("div",{class:"goldBoard"}, ...order.map(([id,p],i) => el("div",{class:"goldRow" + (i===0 ? " lead" : ""), style:`--i:${i}`},
+      el("span",{class:"rk", text:String(i+1)}), avatarSvg(p.av, 46, i === 0 ? "party" : "happy"), el("span",{class:"nm", text:p.name}),
+      el("span",{class:"gv"}, coinSvg(26), fmtN(p.gold))))),
+      !order.length ? el("div",{class:"readyBanner", text:"Waiting for players…"}) : null);
+    $("arcPot").replaceChildren(el("div",{class:"potBox"}, avatarSvg(CHEST_INFO.hoard.av, 80, H.arc.pot ? "party" : "neutral", "bounce"),
+      el("div",{}, el("small",{text:"Dino's hoard"}), el("b",{}, coinSvg(22), fmtN(H.arc.pot)))));
+  } else {
+    const goal = H.arc.goal;
+    let list = all; if (list.length > 14) list = list.sort((a,b)=>b[1].pos-a[1].pos).slice(0,14);
+    const ids = list.map(([id])=>id).join();
+    if (H.arc.laneIds !== ids){
+      H.arc.laneIds = ids; H.arc.lanes = new Map();
+      main.replaceChildren(el("div",{class:"track"}, el("div",{class:"finish"}), ...list.map(([id,p],i) => {
+        const runner = el("div",{class:"runner"}, avatarSvg(p.av, 52, "happy"), el("span",{class:"tag", text:p.name}));
+        H.arc.lanes.set(id, runner);
+        return el("div",{class:"lane", style:"--c:" + COLORS[i % COLORS.length]}, runner);
+      })));
+    }
+    const lead = Math.max(0, ...list.map(([,p])=>p.pos));
+    for (const [id,p] of list){
+      const r = H.arc.lanes.get(id); if (!r) continue;
+      r.style.left = "calc(" + Math.min(100, 100*p.pos/goal) + "% * .86)";
+      r.classList.toggle("frozen", p.frozenUntil > Date.now());
+      const av = r.querySelector("svg"); const emo = p.frozenUntil > Date.now() ? "shocked" : p.pos === lead && lead > 0 ? "party" : "happy";
+      if (!av.classList.contains("emo-"+emo)) av.replaceWith(avatarSvg(p.av, 52, emo));
+      r.querySelector(".tag").textContent = p.name + " · " + p.pos + " m";
+    }
+    $("arcPot").replaceChildren(el("div",{class:"potBox race"}, icon("flag",40), el("div",{}, el("small",{text:"Finish line"}), el("b",{text: goal + " m"}))));
+  }
+  $("arcFeed").replaceChildren(...H.arc.feed.map(f => el("div",{class:"feedItem", style:"--c:"+f.color}, icon(f.icon,20), el("span",{text:f.text}))));
+}
+/* ---- bots ---- */
+function arcBotSchedule(pid){
+  const p = H.players.get(pid); if (!p) return;
+  const delay = 1800 + Math.random()*2500 + (1-p.skill)*3000 + Math.max(0, p.frozenUntil - Date.now());
+  H.botTimers.push(setTimeout(() => arcBotTurn(pid), delay));
+}
+function arcBotTurn(pid){
+  const p = H.players.get(pid); if (!p || H.phase !== "arcade" || p.st !== "q") return;
+  arcOnMsg(pid, {t:"aans", ans: botAnswer(H.arc.game[p.qi], p.skill)});
+  if (H.phase !== "arcade") return;
+  if (p.st === "chest") arcOnMsg(pid, {t:"chest", i: Math.floor(Math.random()*3)});
+  if (p.st === "target"){ const lead = [...H.players].filter(([id]) => id !== pid).sort((a,b)=>b[1].gold-a[1].gold)[0]; arcOnMsg(pid, {t:"target", name: lead ? lead[1].name : ""}); }
+  if (Math.random() < .12) floatEmoji(REACTIONS[Math.floor(Math.random()*REACTIONS.length)]);
+  arcNextQ(pid);
+}
+
+/* ---- shared art ---- */
+function coinSvg(size){
+  const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 40 40"); s.setAttribute("width",size); s.setAttribute("height",size); s.setAttribute("class","coin");
+  s.innerHTML = '<circle cx="20" cy="22" r="16" fill="#b97800"/><circle cx="20" cy="19" r="16" fill="#ffc21a"/><circle cx="20" cy="19" r="11" fill="none" stroke="#e0a000" stroke-width="2.5"/><path d="M17 13h6M17 25h6M20 13v12" stroke="#b97800" stroke-width="3" stroke-linecap="round"/>';
+  return s;
+}
+function chestSvg(size, open, hue){
+  const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 120 110"); s.setAttribute("width",size); s.setAttribute("height",size); s.setAttribute("class","chestSvg");
+  const wood = hue || "#a0522d", dark = "#6b3519", trim = "#ffc21a";
+  s.innerHTML = (open
+    ? `<path d="M14 40 L24 6 L96 6 L106 40 Z" fill="${dark}"/><path d="M20 38 L28 12 L92 12 L100 38 Z" fill="#3b1d0c"/><ellipse cx="60" cy="44" rx="40" ry="10" fill="#ffd84a"/><circle cx="44" cy="40" r="6" fill="#ffc21a"/><circle cx="70" cy="38" r="7" fill="#ffc21a"/>`
+    : `<path d="M12 46 Q12 14 60 14 Q108 14 108 46 Z" fill="${wood}"/><path d="M12 46 Q12 14 60 14 Q108 14 108 46" fill="none" stroke="${trim}" stroke-width="5"/><rect x="26" y="16" width="8" height="30" fill="${trim}"/><rect x="86" y="16" width="8" height="30" fill="${trim}"/>`)
+    + `<rect x="12" y="44" width="96" height="56" rx="6" fill="${wood}"/><rect x="12" y="44" width="96" height="10" fill="${dark}" opacity=".5"/><rect x="26" y="44" width="8" height="56" fill="${trim}"/><rect x="86" y="44" width="8" height="56" fill="${trim}"/><rect x="12" y="44" width="96" height="56" rx="6" fill="none" stroke="${trim}" stroke-width="5"/>`
+    + (open ? "" : `<rect x="50" y="38" width="20" height="24" rx="4" fill="${trim}"/><circle cx="60" cy="48" r="4" fill="${dark}"/><rect x="58" y="49" width="4" height="8" fill="${dark}"/>`);
+  return s;
+}
+
+/* ================= PLAYER side ================= */
+function arcPTop(){
+  const a = P.arc || {}; const s = a.stat || {};
+  const stat = a.mode === "treasure" ? el("span",{class:"arcStat"}, coinSvg(22), el("b",{class:"arcStatV", text:fmtN(s.gold)}))
+    : el("span",{class:"arcStat"}, icon("flag",18), el("b",{class:"arcStatV", text:(s.pos||0) + " / " + (s.goal||0) + " m"}), s.sauce ? el("span",{class:"sauce"}, icon("flame",14), String(s.sauce)) : null, s.shield ? icon("shield",18) : null);
+  const t = el("span",{class:"timePill"});
+  const upd = () => { if (!t.isConnected || !a.endsAt) return; const sec = Math.max(0, Math.ceil((a.endsAt - Date.now())/1000)); t.replaceChildren(icon("timer",16), Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0")); setTimeout(upd, 500); };
+  setTimeout(upd, 0);
+  return pTop(stat, el("span",{class:"typePill"}, icon(MODES[a.mode] ? MODES[a.mode].icon : "zap",18), MODES[a.mode] ? MODES[a.mode].name : ""), t);
+}
+function arcSetStat(stat){
+  if (!stat) return; P.arc.stat = stat;
+  P.score = P.arc.mode === "treasure" ? stat.gold : stat.pos;
+  const v = document.querySelector(".arcStatV");
+  if (v){ v.textContent = P.arc.mode === "treasure" ? fmtN(stat.gold) : stat.pos + " / " + stat.goal + " m"; v.animate([{transform:"scale(1.4)"},{transform:"scale(1)"}],{duration:300}); }
+}
+function arcNextBtn(delay=0, auto=0){
+  const b = el("button",{class:"btn dark lg arcNext", onclick:()=>{ if (b.disabled) return; b.disabled = true; P.net.send({t:"next"}); }}, "Next", icon("chevron-right",20));
+  if (delay){ b.disabled = true; setTimeout(() => { b.disabled = false; }, delay); }
+  if (auto) setTimeout(() => { if (b.isConnected && !b.disabled) b.click(); }, auto);
+  return b;
+}
+function arcPlayerMsg(m){
+  P.arc = P.arc || {};
+  if (m.stat) arcSetStat(m.stat);
+  switch (m.t){
+    case "aq": {
+      P.arc.mode = m.mode; P.arc.endsAt = m.remaining != null ? Date.now() + m.remaining : null; P.lastType = m.pq.type;
+      let sent = false;
+      const nodes = buildAnswerUI(m.pq, ans => { if (sent) return; sent = true; P.net.send({t:"aans", ans}); });
+      const hint = answerHint(m.pq);
+      pView("purple", arcPTop(),
+        m.pq.text ? el("div",{class:"pq", text:m.pq.text}) : null,
+        hint ? el("div",{class:"phint"}, icon("info",15), hint) : null,
+        ...nodes, pBot("thinking"));
+      break;
+    }
+    case "ares": {
+      const ok = m.kind === "correct";
+      if (ok && m.chest){
+        const row = el("div",{class:"chests"});
+        let picked = false;
+        [0,1,2].forEach(i => row.append(el("button",{class:"chestBtn", style:`--d:${i*.12}s`, "aria-label":"Chest " + (i+1), onclick:e => {
+          if (picked) return; picked = true; e.currentTarget.classList.add("picked"); row.classList.add("done"); Sound.tone(660,.08,"square",.06); P.net.send({t:"chest", i});
+        }}, chestSvg(96, false, ["#a0522d","#8b4a8b","#2b6cb0"][i]))));
+        pView("purple", arcPTop(), el("div",{class:"pCenter"}, el("div",{class:"arcCorrect"}, icon("check",28), "Correct!"), el("h2",{text:"Pick a chest!"}), row), pBot("happy"));
+        Sound.good(); return;
+      }
+      if (ok){ // race
+        const pw = m.power;
+        pView("purple", arcPTop(), el("div",{class:"resultScreen good"},
+          el("h2",{text:"+" + m.gain + " m"}),
+          el("div",{class:"raceBar"}, el("div",{style:"width:" + Math.min(100, 100*(m.stat.pos/m.stat.goal)) + "%"}, avatarSvg(P.av, 44, "party"))),
+          pw ? el("div",{class:"powerCard", style:"--c:"+pw.color}, el("span",{class:"pi"}, icon(pw.icon,34)), el("div",{}, el("b",{text:pw.name}), el("small",{text:pw.text}))) : null,
+          arcNextBtn(0, pw ? 2600 : 1100)), pBot("party"));
+        Sound.good(); if (pw) Sound.tone(880,.15,"triangle",.12);
+        return;
+      }
+      pView("purple", arcPTop(), el("div",{class:"resultScreen bad"},
+        el("h2",{text: m.kind === "partial" ? "Almost!" : "Incorrect"}),
+        el("div",{class:"resHero"}, avatarSvg(P.av, 120, "sad", "droop"), resultBadge(false)),
+        m.correct && m.correct.length ? el("div",{class:"correctList"}, el("b",{text:"Correct answer" + (m.correct.length>1?"s":"") + ":"}), ...m.correct.map(t=>el("span",{text:"• "+t}))) : null,
+        m.explain ? el("div",{class:"correctList ex"}, icon("lightbulb",18), el("span",{text:m.explain})) : null,
+        arcNextBtn(1500)), pBot("sad"));
+      Sound.bad(); try{ navigator.vibrate && navigator.vibrate([80,60,80]); }catch(e){}
+      return;
+    }
+    case "pick": {
+      const info = CHEST_INFO[m.o];
+      const list = el("div",{class:"pickList"}, ...m.list.map(x => el("button",{class:"pickRow", onclick:()=>{ list.classList.add("done"); P.net.send({t:"target", name:x.name}); }},
+        avatarSvg(x.av, 40, "neutral"), el("span",{class:"nm", text:x.name}), el("span",{class:"gv"}, coinSvg(18), fmtN(x.gold)))));
+      pView("purple", arcPTop(), el("div",{class:"pCenter", style:"justify-content:flex-start"},
+        el("div",{class:"outcome", style:"--c:"+info.color}, avatarSvg(info.av, 90, info.emo, "jump"), el("div",{}, el("b",{text:info.title({})}), el("small",{text:info.sub}))), list), pBot("happy"));
+      Sound.tone(523,.12,"triangle",.1);
+      return;
+    }
+    case "chestRes": {
+      const key = m.o.startsWith("gold") ? "gold" : m.o; const info = CHEST_INFO[key];
+      const good = m.delta > 0, bad = m.delta < 0;
+      const sub = m.target ? (m.o === "swap" ? "You swapped with " + m.target : "You took it from " + m.target) : info.sub || "";
+      pView("purple", arcPTop(), el("div",{class:"pCenter"},
+        el("div",{class:"openChest"}, chestSvg(110, true)),
+        el("div",{class:"outcome big", style:"--c:"+info.color}, avatarSvg(info.av, 110, info.emo, "jump"), el("div",{}, el("b",{text:info.title({n:m.n})}), sub ? el("small",{text:sub}) : null)),
+        el("div",{class:"ptsBox " + (bad ? "neg" : ""), text:(good ? "+ " : bad ? "− " : "± ") + fmtN(Math.abs(m.delta)) + " gold"}),
+        arcNextBtn(0, 2400)), pBot(bad ? "sad" : good ? "party" : "thinking"));
+      if (good){ Sound.good(); if (m.delta >= 200) confetti(1200); } else if (bad) Sound.bad(); else Sound.tone(300,.15,"sine",.08);
+      return;
+    }
+    case "hit": {
+      const b = el("div",{class:"hitBanner", style:"background:"+(m.color||"#e21b3c")}, icon("zap",20), el("span",{text:m.text}));
+      document.body.append(b); setTimeout(()=>b.remove(), 3000);
+      try{ navigator.vibrate && navigator.vibrate(120); }catch(e){}
+      return;
+    }
+    case "frozen": {
+      const ov = el("div",{class:"frozenOv"}, icon("snowflake",80), el("b",{text:"Frozen!"}), el("span",{text:(m.by||"Someone") + " froze you"}), el("span",{class:"fz", text:String(Math.ceil(m.ms/1000))}));
+      document.body.append(ov); const end = Date.now() + m.ms;
+      const tick = () => { const s = Math.ceil((end-Date.now())/1000); if (s <= 0){ ov.remove(); return; } ov.querySelector(".fz").textContent = String(s); setTimeout(tick, 250); };
+      tick(); Sound.tone(1200,.3,"sine",.08);
+      return;
+    }
+  }
 }
 
 /* ================= PLAYER (phone) ================= */
@@ -4984,13 +5491,14 @@ function playerOnMsg(m){
       clearTimeout(P.tId);
       pView("purple", pTop(el("span",{class:"qn", text:String(m.qi+1)}), el("span",{class:"typePill"}, icon(QTYPES[m.type].icon,18), QTYPES[m.type].name)),
         el("div",{class:"pCenter"}, el("div",{class:"diamond sm"}, el("div",{class:"dInner"}, el("b",{text:String(m.qi+1)}))),
-          el("h2",{text: m.type === "slide" ? "Look at the screen" : "Get ready!"}), m.points === 2 ? el("div",{class:"streakBadge"}, icon("star",20), "Double points") : null, loader()),
+          el("h2",{text: m.type === "slide" ? "Look at the screen" : "Get ready!"}), m.duel ? duelIntroEl(m.duel) : null, m.points === 2 ? el("div",{class:"streakBadge"}, icon("star",20), "Double points") : null, loader()),
         pBot("thinking"));
       break;
     case "q": playerQuestion(m); break;
     case "got": clearTimeout(P.tId); playerWait(P.lastType === "slider" || P.lastType === "type" ? "Drum roll…" : WAIT_LINES[Math.floor(Math.random()*WAIT_LINES.length)], "Waiting for the others…", {avatar: avatarSvg(P.av, 130, "thinking", "bounce"), emo:"thinking"}); break;
     case "res": playerResult(m); break;
     case "final": playerFinal(m); break;
+    case "aq": case "ares": case "pick": case "chestRes": case "hit": case "frozen": arcPlayerMsg(m); break;
   }
 }
 function playerQuestion(m){
@@ -5034,7 +5542,7 @@ function playerResult(m){
       k !== "info" ? el("div",{class:"ptsBox", text:(m.pts >= 0 ? "+ " : "− ") + Math.abs(m.pts)}) : null,
       k !== "correct" && k !== "info" && m.correct.length ? el("div",{class:"correctList"}, el("b",{text:"Correct answer" + (m.correct.length>1?"s":"") + ":"}), ...m.correct.map(t=>el("span",{text:"• "+t}))) : null,
       m.explain && k !== "info" ? el("div",{class:"correctList ex"}, icon("lightbulb",18), el("span",{text:m.explain})) : null,
-      k !== "info" ? el("div",{class:"rankMsg", text:rank}) : null),
+      m.duel ? duelResEl(m.duel) : k !== "info" ? el("div",{class:"rankMsg", text:rank}) : null),
     reactBar(), pBot(emo));
   if (k === "correct"){ Sound.good(); if (m.streak >= 3 || m.rank === 1) confetti(1800); try{ navigator.vibrate && navigator.vibrate(60); }catch(e){} }
   else if (k === "wrong" || k === "none"){ Sound.bad(); try{ navigator.vibrate && navigator.vibrate([80,60,80]); }catch(e){} }
@@ -5045,10 +5553,21 @@ function playerFinal(m){
     el("div",{class:"pCenter"},
       el("div",{class:"resHero"}, avatarSvg(P.av, 150, m.rank <= 3 ? "party" : "happy", "jump"), m.rank <= 3 ? el("div",{class:"finalMedal"}, medalSvg(m.rank, 70)) : el("div",{class:"qCircle sm", text:String(m.rank)})),
       el("h2",{text: m.team ? m.team.name + " finished " + ordinal(m.team.rank) : ordinal(m.rank) + " place"}),
-      el("div",{class:"ptsBox", text: m.score + " points"}),
+      m.hearts != null ? heartsEl(m.hearts, Math.max(m.hearts, m.hmax || 1)) : el("div",{class:"ptsBox", text: (m.unit === "gold" ? fmtN(m.score) : m.score) + " " + (m.unit || "points")}),
       el("p",{text: m.correct + " out of " + m.total + " correct" + (m.team ? " · you were " + ordinal(m.rank) + " overall" : "")})),
     reactBar(), pBot(m.rank <= 3 ? "party" : "happy"));
   if (m.rank <= 3){ confetti(4000); Sound.fanfare(); }
+}
+
+function duelIntroEl(d){
+  if (d.out) return el("div",{class:"duelBox"}, el("b",{text:"You're out of hearts"}), el("small",{text:"Keep answering for practice!"}));
+  if (d.bye || !d.opp) return el("div",{class:"duelBox"}, el("b",{text:"Bye round"}), el("small",{text:"No opponent this time — you're safe"}));
+  return el("div",{class:"duelBox vs"}, avatarSvg(P.av, 64, "happy"), el("b",{class:"vsTx", text:"VS"}), avatarSvg(d.oppAv, 64, "neutral"), el("small",{text:"Your opponent: " + d.opp}));
+}
+function duelResEl(d){
+  const t = {won:"You beat " + d.opp + "!", faster:"You were faster than " + d.opp + "!", lost:d.opp + " won this duel — you lost a heart", slower:d.opp + " was faster — you lost a heart",
+    both:"You and " + d.opp + " both missed — both lose a heart", bye:"Bye round — no heart lost", out:"Out of hearts — keep practicing!"}[d.res] || "";
+  return el("div",{class:"duelRes"}, el("span",{text:t}), heartsEl(d.energy, d.max));
 }
 
 /* ================= SOLO PRACTICE ================= */
