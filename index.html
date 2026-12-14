@@ -5809,7 +5809,7 @@ async function playerEnterPin(pin, errEl, btn){
   pin = String(pin||"").replace(/\D/g,"");
   if (pin.length !== 6){ errEl.textContent = "The PIN has 6 digits"; return; }
   errEl.textContent = ""; btn.disabled = true; btn.textContent = "Connecting…";
-  P.net = new PlayerNet({onMsg: playerOnMsg, onClose: () => { toast("The game has ended or the host left"); P.net = null; go(""); },
+  P.net = new PlayerNet({onMsg: playerOnMsg, onClose: () => { toast("The game has ended or the host left", 4000); P.net = null; P.cfg = null; if (location.hash && location.hash !== "#") go(""); else viewHome(); },
     onReconnect: () => { if (!P.net) return; if (P.joinName) P.net.send({t:"join", name:P.joinName, team:P.joinTeam, av:P.av}); else P.net.send({t:"hello"}); }});
   try{ await P.net.connect(pin); }
   catch(e){
