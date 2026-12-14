@@ -3652,7 +3652,7 @@ function cloudInit(){
         if (Cloud.profile) await startSync(u.uid);
       }
       Cloud.readyResolve();
-      if (Cloud.booted) route();
+      if (Cloud.booted && !(typeof P !== "undefined" && P.net) && !(typeof H !== "undefined" && H.net)) route();
     });
   }catch(e){ console.error(e); Cloud.on = false; Cloud.readyResolve(); }
 }
